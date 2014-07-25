@@ -27,23 +27,22 @@
 3 Month
 
 * Complete the two primary requested features:
-  * More granular admin permissions (prevent other admins from viewing other agencies data): https://github.com/NREL/api-umbrella/issues/9
-  * Programmatically manage API Keys (generation, block, revoke, etc): https://github.com/NREL/api-umbrella/issues/7
-  * MyUSA 
-* Update the api.data.gov design to match the new Data.gov site.
+  * More granular admin permissions (prevent other admins from viewing other agencies data): https://github.com/NREL/api-umbrella/issues/9  (#56)
+  * Programmatically manage API Keys (generation, block, revoke, etc): https://github.com/NREL/api-umbrella/issues/7   (??)
+  * MyUSA (#72)
+* Update the api.data.gov design to match the new Data.gov site. (mostly done but #43 still remains)
 
 6 Month
 
-* Scalability and security
+* Scalability and security (#92, #70)
 * Hackathon/training
-* Figure out long-term hosting
+* Figure out long-term hosting (#90)
 
 12 Month
 
-* GovX team project involvement
+* GovX team project involvement 
 * Get others at GSA involved in the development
 * Open source outreach
-
 
 ## 2014 Detail Goals 
 1) Feature Build Out
