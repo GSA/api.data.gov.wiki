@@ -24,7 +24,7 @@
 
 ## Project Roadmap Notes 
 
-3 Month
+**3 Month**
 
 * Complete the two primary requested features:
   * More granular admin permissions (prevent other admins from viewing other agencies data): https://github.com/NREL/api-umbrella/issues/9  (#56)
@@ -32,17 +32,32 @@
   * MyUSA (#72)
 * Update the api.data.gov design to match the new Data.gov site. (mostly done but #43 still remains)
 
-6 Month
+**6 Month**
 
 * Scalability and security (#92, #70)
 * Hackathon/training
 * Figure out long-term hosting (#90)
 
-12 Month
+**12 Month**
 
 * GovX team project involvement 
 * Get others at GSA involved in the development
 * Open source outreach
+
+**Other Possible New Features**
+* Easier query building interface for admin analytics: https://github.com/NREL/api-umbrella/issues/15
+* Saved analytics reports: https://github.com/NREL/api-umbrella/issues/16
+* Allow users to create an account where they can organize multiple API keys they’ve registered for and view analytics on their own keys.
+* Explore how to better integrate the API key signup process with existing agency developer portals.
+* Explore api.data.gov's interaction with geospatial services (from both GeoServer and ArcGIS).
+* Expose an API for admins to access analytics data externally.
+* Admin analytics should hide test monitoring traffic by default: https://github.com/NREL/api-umbrella/issues/8
+* Download all results from an admin analytics query: https://github.com/NREL/api-umbrella/issues/14
+* Restrict access by IP address: https://github.com/NREL/api-umbrella/issues/6
+* Restrict access by HTTP referrer
+* Notification of admins when their API is experiencing a traffic spike, errors, or users are exceeding their rate limits.
+
+
 
 ## 2014 Detail Goals 
 1) Feature Build Out
