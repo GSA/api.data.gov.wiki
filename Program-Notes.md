@@ -21,6 +21,30 @@
 * http://api.data.gov/docs/rate-limits/
 * http://api.data.gov/docs/errors/
 
+
+## Project Roadmap Notes 
+
+3 Month
+
+* Complete the two primary requested features:
+  * More granular admin permissions (prevent other admins from viewing other agencies data): https://github.com/NREL/api-umbrella/issues/9
+  * Programmatically manage API Keys (generation, block, revoke, etc): https://github.com/NREL/api-umbrella/issues/7
+  * MyUSA 
+* Update the api.data.gov design to match the new Data.gov site.
+
+6 Month
+
+* Scalability and security
+* Hackathon/training
+* Figure out long-term hosting
+
+12 Month
+
+* GovX team project involvement
+* Get others at GSA involved in the development
+* Open source outreach
+
+
 ## 2014 Detail Goals 
 1) Feature Build Out
   
