@@ -11,8 +11,6 @@
 ## Other To Do? 
 * Memorialize team roles, team processes 
  * All helpdesk requests through GitHub Issues
- * 
-
 
 ## Site URLs (aside from agency documents)
 * http://api.data.gov/contact
@@ -22,3 +20,20 @@
 * https://api.data.gov/signup/
 * http://api.data.gov/docs/rate-limits/
 * http://api.data.gov/docs/errors/
+
+## 2014 Detail Goals 
+1. Feature Build Out
+  
+Need to represent more of this on a project roadmap to provide insight into this.  Issue #91
+  
+2. Hardening
+  
+Issue #92 for coordinating this.  
+
+3. Replacing Self 
+
+Issue #90 for coordinating this.  
+
+4. Involvement with Team   
+  
+This seems to be on track.  
