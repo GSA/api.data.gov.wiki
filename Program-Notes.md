@@ -22,18 +22,18 @@
 * http://api.data.gov/docs/errors/
 
 ## 2014 Detail Goals 
-1. Feature Build Out
+1) Feature Build Out
   
 Need to represent more of this on a project roadmap to provide insight into this.  Issue #91
   
-2. Hardening
+2) Hardening
   
 Issue #92 for coordinating this.  
 
-3. Replacing Self 
+3) Replacing Self 
 
 Issue #90 for coordinating this.  
 
-4. Involvement with Team   
+4) Involvement with Team   
   
 This seems to be on track.  
