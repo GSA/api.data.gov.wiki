@@ -67,6 +67,7 @@ You can manage a specific API user's rate limits if you wish to grant an individ
 2. Find the API user you wish grant higher rate limits to, and click to edit the account.
 3. Under the "Rate Limiting" section choose "Custom rate limits" for the "Rate Limit" field.
 4. Add your custom rate limits:
+  ![User rate limits example](images/user_rate_limits.png)
   * *Note:* If you're allowing a user a higher hourly rate limit, we typically recommend also keeping a short duration rate limit in place too (for example, a per-second or per-15 second limit). This ensures that a user can't flood your server with all of their hourly requests every hour.
 5. Save the user. Their higher rate limits should immediately be in place.
 
