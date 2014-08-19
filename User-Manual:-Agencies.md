@@ -20,7 +20,6 @@ There are a variety of ways to restrict access. One of the common approaches is 
 
 *Note:* These examples use `1.2.3.4` and `1.2.3.5` as example IPs. [Contact us](https://api.data.gov/contact/#contact) directly for the real api.data.gov IP addresses in use (and if we ever add or change IP addresses, we'll be sure to give you ample notification).
 
-
 * Apache
   ```
   Order deny,allow
@@ -46,7 +45,15 @@ There are a variety of ways to restrict access. One of the common approaches is 
 * Application
   * You could also implement this type of access control in your API application. Just be sure you check the actual IP address of the connection, and do not use a function that parses the `X-Forwarded-For` header.
 
-## Caching API Responses
+## Filtering analytics data for just your APIs
+
+In the admin analytics, you can filter the results to only view API usage data you're interested in. The filtering mechanism uses [Lucene's query syntax](http://www.lucenetutorial.com/lucene-query-syntax.html). This syntax, while powerful, can be non-obvious. It's on our roadmap to improve this interface and experience, but in the meantime, here's a few quick tips to efficiently find what you're looking for:
+
+- Use prefix wildcards: `request_path:\/nrel\/alt-fuel-stations*`
+  - Using the `request_path` field will provide you faster query results than using `request_url`.
+  - You can perform wildcard queries, but wildcards must **not** be in quotes. When not inside quotes, then forward-slashes need to be escaped with back-slashes. This means wildcard queries with paths will almost always use `\/` in place of the typical `/` (a forward-slash by itself gets interpreted as a regex).
+
+## Caching API responses
 
 *Note:* Caching is currently disabled on api.data.gov. We hope to have it re-enabled soon. Follow [this issue](https://github.com/18F/api.data.gov/issues/55) to find out when it will be re-enabled.
 
