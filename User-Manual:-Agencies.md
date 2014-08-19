@@ -38,6 +38,12 @@ There are a variety of ways to restrict access. One of the common approaches is 
 
 api.data.gov can serve as an HTTP caching layer to prevent repetitive requests from hitting your API backend. To enable caching, your API must return HTTP headers to control the cache duration. View the [HTTP header documentation](http://nrel.github.io/api-umbrella/docs/caching/) for details on which cache headers are supported.
 
+## Embedding the API key signup form on your own documentation site
+
+If you are using the api.data.gov service, but maintain your own developer hub for documentation, you can embed the API key signup form on your own website. You can view the necessary code snippet and an example of this in action on this [demo page](http://jsfiddle.net/nickblah/Vvk7P/3/).
+
+*Note:* This is a new feature we're rolling out, so for now, please [contact us](https://api.data.gov/contact/#contact) if you would like to use it. We can help you setup the couple of necessary configuration options in the snippet for use on your own site.
+
 ## How to post an alert box on api.data.gov and on the individual documentation pages to notify users of upcoming status changes.
 
 Edit the source of your documentation page (for example, [source/docs/nrel/index.md.erb](https://github.com/18F/api.data.gov/blob/master/source/docs/nrel/index.md.erb)). Add a snippet like this to the top of the page below the front-matter (below the last `---` line):
