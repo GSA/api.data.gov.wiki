@@ -6,6 +6,7 @@ As a quick example, let's step through how you might setup http://api.data.gov/g
 2. In the top menu, navigate to the "Configuration" menu and pick "API Backends".
 3. Click the "Add API Backend" button.
 4. Here's how you would fill out the form to proxy http://api.data.gov/google/whatever to http://maps.googleapis.com/whatever as an example API backend:
+  ![API backend example configuration](images/api_backend_example.png)
   * *Note:* Be sure to add a server to the "Backend" section with the "Add Server" section, in addition to filling out the "Backend Host" field under the "Host" section. In most cases, these will be the same value, but they may differ depending on load balancing or virtual host configuration on your API backend.
 5. Save your changes.
 6. In order for your changes to go live, the must be published. Currently, publishing is restricted to the api.data.gov, so [contact us](https://api.data.gov/contact/#contact) and we'll get your API backend changes published.
@@ -71,4 +72,4 @@ If you need to repeat this downtime message across several different documentati
 
 This downtime alert will look like this:
 
-![Downtime alert example](downtime_example.png)
+![Downtime alert example](images/downtime_example.png)
