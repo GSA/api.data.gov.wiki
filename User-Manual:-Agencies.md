@@ -59,6 +59,17 @@ In the admin analytics, you can filter the results to only view API usage data y
 
 api.data.gov can serve as an HTTP caching layer to prevent repetitive requests from hitting your API backend. To enable caching, your API must return HTTP headers to control the cache duration. View the [HTTP header documentation](http://nrel.github.io/api-umbrella/docs/caching/) for details on which cache headers are supported.
 
+## Setting up per-user rate limits
+
+You can manage a specific API user's rate limits if you wish to grant an individual user higher limits than what your API provides by default.
+
+1. In the top menu, navigate to the "Users" menu and choose "API Users".
+2. Find the API user you wish grant higher rate limits to, and click to edit the account.
+3. Under the "Rate Limiting" section choose "Custom rate limits" for the "Rate Limit" field.
+4. Add your custom rate limits:
+  * *Note:* If you're allowing a user a higher hourly rate limit, we typically recommend also keeping a short duration rate limit in place too (for example, a per-second or per-15 second limit). This ensures that a user can't flood your server with all of their hourly requests every hour.
+5. Save the user. Their higher rate limits should immediately be in place.
+
 ## Embedding the API key signup form on your own documentation site
 
 If you are using the api.data.gov service, but maintain your own developer hub for documentation, you can embed the API key signup form on your own website. You can view the necessary code snippet and an example of this in action on this [demo page](http://jsfiddle.net/nickblah/Vvk7P/3/).
