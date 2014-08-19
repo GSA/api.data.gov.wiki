@@ -1,3 +1,16 @@
+## Configuring your first API backend
+
+As a quick example, let's step through how you might setup http://api.data.gov/google/whatever to route to http://maps.googleapis.com/whatever as an API backend (but for your own case, you can imagine your agency's API taking the place of this Google example):
+
+1. Login to the api.data.gov admin. (Don't have access? If your agency is interested in using api.data.gov, [contact us](https://api.data.gov/contact/#contact)).
+2. In the top menu, navigate to the "Configuration" menu and pick "API Backends".
+3. Click the "Add API Backend" button.
+4. Here's how you would fill out the form to proxy http://api.data.gov/google/whatever to http://maps.googleapis.com/whatever as an example API backend:
+  * *Note:* Be sure to add a server to the "Backend" section with the "Add Server" section, in addition to filling out the "Backend Host" field under the "Host" section. In most cases, these will be the same value, but they may differ depending on load balancing or virtual host configuration on your API backend.
+5. Save your changes.
+6. In order for your changes to go live, the must be published. Currently, publishing is restricted to the api.data.gov, so [contact us](https://api.data.gov/contact/#contact) and we'll get your API backend changes published.
+  * *Note:* Allowing you to publish your own changes is on our roadmap. Follow [this ticket](https://github.com/18F/api.data.gov/issues/56) for updates.
+
 ## Securing your API backend
 
 For production use, you likely don't want your actual API backend exposed to the public (doing so would allow users to bypass rate limits and API key requirements if they were to discover your backend's endpoint). It is therefore recommended that you restrict access to your API backend so that only api.data.gov's servers can access it.
