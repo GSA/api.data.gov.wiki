@@ -32,6 +32,12 @@ There are a variety of ways to restrict access. One of the common approaches is 
 * Application
   * You could also implement this type of access control in your API application. Just be sure you check the actual IP address of the connection, and do not use a function that parses the `X-Forwarded-For` header.
 
+## Caching API Responses
+
+*Note:* Caching is currently disabled on api.data.gov. We hope to have it re-enabled soon. Follow [this issue](https://github.com/18F/api.data.gov/issues/55) to find out when it will be re-enabled.
+
+api.data.gov can serve as an HTTP caching layer to prevent repetitive requests from hitting your API backend. To enable caching, your API must return HTTP headers to control the cache duration. View the [HTTP header documentation](http://nrel.github.io/api-umbrella/docs/caching/) for details on which cache headers are supported.
+
 ## How to post an alert box on api.data.gov and on the individual documentation pages to notify users of upcoming status changes.
 
 Edit the source of your documentation page (for example, [source/docs/nrel/index.md.erb](https://github.com/18F/api.data.gov/blob/master/source/docs/nrel/index.md.erb)). Add a snippet like this to the top of the page below the front-matter (below the last `---` line):
