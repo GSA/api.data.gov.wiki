@@ -2,8 +2,8 @@
 
 No.  The api.data.gov-status listserve is intended for updates about the api.data.gov service and should not be used as a replacement for your agency's developer engagement.  
 
-**Who is able to use the api.data.gov servide?  **
+**Who is able to use the api.data.gov servide?**
 
-This service is for official federal APIs.  Even if the API isn't on a .gov or .mil domain, as long as it is a formal project of a federal agency, it is eligible.  This extends to quasi-federal agencies like Smithsonian, but not government-sponsored organizations like MITRE.  
+This service is for official federal APIs.  Even if the API isn't on a .gov or .mil domain, as long as it is a formal project of a federal agency, it is eligible.  This extends to quasi-federal agencies like Smithsonian, but not government-sponsored organizations like MITRE.  The service is not currently available to state or local government agencies. 
 
-Also, no to state/local/tribal.  
+The engine behind api.data.gov, however, is freely available to anyone as [an opensource project](https://github.com/NREL/api-umbrella).  
