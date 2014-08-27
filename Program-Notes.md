@@ -8,6 +8,12 @@
  * Be thinking about what long range agency adoption looks like (many APIs across diff. bureaus/offices)
 * FAQ, including help questions
 
+### Agencies 
+* encourage use of own domain 
+
+### Users
+* can use key for any language 
+
 ## Other To Do? 
 * Memorialize team roles, team processes 
  * All helpdesk requests through GitHub Issues
