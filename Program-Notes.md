@@ -11,6 +11,7 @@
 ### Agencies 
 * encourage use of own domain 
 * dummy key
+* embedding the api key form
 
 ### Users
 * can use key for any language 
