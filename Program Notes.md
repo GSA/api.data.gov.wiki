@@ -30,6 +30,7 @@
 * http://api.data.gov/docs/rate-limits/
 * http://api.data.gov/docs/errors/
 
+_To update this site, make pull requests to the master branch of this repo_.
 
 ## Project Roadmap Notes 
 
