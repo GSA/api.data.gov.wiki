@@ -95,7 +95,9 @@ You can embed the API key signup form for api.data.gov on your own developer hub
     - Your configuration should look something like:
       ![API key configuration for embedded form usage](images/embed_special_key_example.png)
   - Save the user.
-2. Embed the following snippet of code on your own website. Be sure to replace the three variables at the top, `registrationSource`, `apiKey`, and `exampleApiUrl`. If you're embedding this snippet on a GitHub Pages website (that uses Jekyll), you must wrap the snippet between Jekyll raw tags: `{% raw %} ... snippet goes here ... {% endraw %}`.
+2. Embed the following snippet of code on your own website. A couple of notes:
+  - Be sure to replace the three variables at the top, `registrationSource`, `apiKey`, and `exampleApiUrl`.
+  - If you're embedding this snippet on a GitHub Pages website (that uses Jekyll), you must wrap the entire snippet between Jekyll raw tags: `{% raw %} ... snippet goes here ... {% endraw %}`.
    ```html
    <div id="apidatagov_signup">Loading signup form...</div>
    <script type="text/javascript">
