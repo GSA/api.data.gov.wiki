@@ -81,9 +81,51 @@ Inside the API Backend configuration, this is under the "Sub-URL Request Setting
 
 ## Embedding the API key signup form on your own documentation site
 
-If you are using the api.data.gov service, but maintain your own developer hub for documentation, you can embed the API key signup form on your own website. You can view the necessary code snippet and an example of this in action on this [demo page](http://jsfiddle.net/nickblah/Vvk7P/3/).
+You can embed the API key signup form for api.data.gov on your own developer hub. Here is an [example](http://gsa.github.io/auctions_api/key) of the embedded signup form in action. To place the signup form on your own website embed this snippet of code on your site
 
-*Note:* This is a new feature we're rolling out, so for now, please [contact us](https://api.data.gov/contact/#contact) if you would like to use it. We can help you setup the couple of necessary configuration options in the snippet for use on your own site.
+1. Create a special API key for use with this signup form:
+  - [Signup](https://api.data.gov/signup/) for a new API key. Make note of this API key.
+  - Login to the [api.data.gov admin](https://api.data.gov/admin/#/api_users).
+  - Navigate to the Users > API Users, find the user you just signed up as, and click on it to edit.
+  - Under rate limiting and permissions make the following changes:
+    - Rate Limit: Custom rate limits. Define custom per minute and per hour rate limits (see screenshot below for an example)
+    - Limit By: Rate limit by IP address
+    - Roles: `api-umbrella-key-creator`
+    - Restrict Access to HTTP Referers: `*//your-site.gov/*` (this must be the domain name where you'll embed the signup form on)
+    - Your configuration should look something like:
+      ![API key configuration for embedded form usage](images/embed_special_key_example.png)
+  - Save the user.
+2. Embed the following snippet of code on your own website. Be sure to replace the three variables at the top, `registrationSource`, `apiKey`, and `exampleApiUrl`. If you're embedding this snippet on a GitHub Pages website (that uses Jekyll), you must wrap the snippet between Jekyll raw tags: `{% raw %} ... snippet goes here ... {% endraw %}`.
+   ```html
+   <div id="apidatagov_signup">Loading signup form...</div>
+   <script type="text/javascript">
+     /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
+     var apiUmbrellaSignupOptions = {
+       // Pick a short, unique name to identify your site, like 'gsa-auctions'
+       // in this example.
+       registrationSource: 'gsa-auctions',
+
+       // Enter the API key you signed up for and specially configured for this
+       // API key signup embed form.
+       apiKey: 'YOUR_KEY_HERE',
+
+       // Provide an example URL you want to show to users after they signup.
+       // This can be any API endpoint on your server, and you can use the
+       // special {{api_key}} variable to automatically substitute in the API
+       // key the user just signed up for.
+       exampleApiUrl: 'https://api.data.gov/gsa/auctions?api_key={{api_key}}&format=JSON'
+     };
+
+     /* * * DON'T EDIT BELOW THIS LINE * * */
+     (function() {
+       var apiUmbrella = document.createElement('script'); apiUmbrella.type = 'text/javascript'; apiUmbrella.async = true;
+       apiUmbrella.src = 'https://api.data.gov/static/javascripts/signup_embed.js';
+       (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(apiUmbrella);
+     })();
+   </script>
+   <noscript>Please enable JavaScript to signup for an <a href="http://api.data.gov/">api.data.gov</a> API key.</noscript>
+   ```
+3. Navigate to the webpage where you placed this snippet. You should see a signup form and be able to signup for an API key completely on your own site. Run into any issues? [File an issue](https://github.com/18F/api.data.gov/issues).
 
 ## How to post an alert box on api.data.gov and on the individual documentation pages to notify users of upcoming status changes.
 
