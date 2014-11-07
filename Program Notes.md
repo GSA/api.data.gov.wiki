@@ -24,6 +24,7 @@
 ## Site URLs (aside from agency documents)
 * http://api.data.gov/contact
 * http://api.data.gov/about/
+* http://api.data.gov/developer/
 * http://api.data.gov/docs/
 * http://api.data.gov/docs/api-key/
 * https://api.data.gov/signup/
