@@ -1,3 +1,13 @@
+- [Configuring your first API backend](#configuring-your-first-api-backend)
+- [Using your own domain name](#using-your-own-domain-name)
+- [Securing your API backend](#securing-your-api-backend)
+- [Filtering analytics data for just your APIs](#filtering-analytics-data-for-just-your-apis)
+- [Caching API responses](#caching-api-responses)
+- [Setting up per-user rate limits](#setting-up-per-user-rate-limits)
+- [Defining custom settings for specific URLs or specific types of requests](#defining-custom-settings-for-specific-urls-or-specific-types-of-requests)
+- [Embedding the API key signup form on your own documentation site](#embedding-the-api-key-signup-form-on-your-own-documentation-site)
+- [How to post an alert box on api.data.gov and on the individual documentation pages to notify users of upcoming status changes.](#how-to-post-an-alert-box-on-apidatagov-and-on-the-individual-documentation-pages-to-notify-users-of-upcoming-status-changes)
+
 ## Configuring your first API backend
 
 As a quick example, let's step through how you might setup http://api.data.gov/google/whatever to route to http://maps.googleapis.com/whatever as an API backend (but for your own case, you can imagine your agency's API taking the place of this Google example):
@@ -11,6 +21,18 @@ As a quick example, let's step through how you might setup http://api.data.gov/g
 5. Save your changes.
 6. In order for your changes to go live, the must be published. Currently, publishing is restricted to the api.data.gov, so [contact us](https://api.data.gov/contact/#contact) and we'll get your API backend changes published.
   * *Note:* Allowing you to publish your own changes is on our roadmap. Follow [this ticket](https://github.com/18F/api.data.gov/issues/56) for updates.
+
+## Using your own domain name
+
+While we can quickly get you up and running on api.data.gov by using api.data.gov as your API's public endpoint, for production use, we recommend that agencies use their own domain name as their API's public endpoint. This makes your use of api.data.gov invisible, allows you to use api.data.gov without changing URLs for existing APIs, and ensures you're not locked into api.data.gov's service.
+
+There are a few different ways to use your own domain name:
+
+- **CNAME a subdomain for APIs only (recommended):** If you can dedicate a subdomain to API requests only, this is the most straightforward approach. As an example, you might setup `api.agency.gov`. This domain name would be CNAMEd to api.data.gov's servers. We would accept requests for that domain name, and then assuming they pass our validations (api key checks, rate limiting, etc), we would then pass the requests to your underlying API servers (which should be [secured](#securing-your-api-backend) to only accept connections from api.data.gov's servers).
+  - HTTPS: To handle SSL connections, we will need to install an SSL certificate for this specific subdomain on our servers.
+- **CNAME a subdomain for your APIs and developer hub:** If you have an existing subdomain that serves as both your developer hub (documentation, etc) and API endpoint, then this approach might be appropriate. Technically, it's similar to the CNAME approach above, except we will then proxy certain non-API content (such as developer documentation) back to your servers. As an example, if you already had a developer hub at `developer.agency.gov`, you would CNAME that to api.data.gov's servers. For certain paths, like the home page and documentation pages, we would proxy that content back to your servers where you host your documentation. For other API paths, we would perform our normal rate limiting, api key checks, etc, before passing the requests back to your underlying API servers.
+  - HTTPS: To handle SSL connections, we will need to install an SSL certificate for this specific subdomain on our servers.
+- **Reverse proxying API requests on your end:** This approach is more complicated and is only recommended if your APIs are currently on a more general domain name (eg, `agency.gov/apis/*`) and you would like to use api.data.gov's services without changing your public URL endpoints. In this case, you would need to have the ability to reverse proxy certain URL paths on your agency server's end to our servers. As an example, if a user hit `agency.gov/apis/something` that would need to be reverse proxied to api.data.gov's servers. From there, we would perform our validations and assuming they pass, then send the request to your underlying API servers. This approach leads to an additional hop in network traffic (since it goes from your servers to our servers and then back to your servers), so it's not ideal (but in practice may be fine depending on where your servers are located and performance requirements).
 
 ## Securing your API backend
 
