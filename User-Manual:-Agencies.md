@@ -112,7 +112,14 @@ You can embed the API key signup form for api.data.gov on your own developer hub
     - Rate Limit: Custom rate limits. Define custom per minute and per hour rate limits (see screenshot below for an example)
     - Limit By: Rate limit by IP address
     - Roles: `api-umbrella-key-creator`
-    - Restrict Access to HTTP Referers: `*//your-site.gov/*` (this must be the domain name where you'll embed the signup form on)
+    - Restrict Access to HTTP Referers: `*//your-site.gov/*`
+      - This must be the domain name where you'll embed the signup form on. You can list multiple domains separated by new lines, so if you have multiple places where your signup form is embedded (particularly during development or testing), you may specify multiple acceptable referrers:
+       ```
+       *//your-site.gov/*
+       *//agency.github.io/*
+       *//localhost/*
+       ```
+      - This restriction will prevent your API key from being used on another signup form on another web page. This simply helps prevent casual/accidental reuse of your API key, since this API key will be public.
     - Your configuration should look something like:
       [![API key configuration for embedded form usage](images/embed_special_key_example.png)](images/embed_special_key_example.png)
   - Save the user.
