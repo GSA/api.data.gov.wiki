@@ -168,6 +168,18 @@ You can embed the API key signup form for api.data.gov on your own developer hub
        // this will change the name of the displayed sender in this fashion:
        // "{{emailFromName}} <noreply@api.data.gov>". Defaults to "".
        // emailFromName: 'Agency Developer Network',
+
+       // OPTIONAL: Provide an extra input field to ask for the user's website.
+       // Defaults to false.
+       // websiteInput: true,
+
+       // OPTIONAL: Provide an extra checkbox asking the user to agree to terms
+       // and conditions before signing up. Defaults to false.
+       // termsCheckbox: true,
+
+       // OPTIONAL: If the terms & conditions checkbox is enabled, link to this
+       // URL for your API's terms & conditions. Defaults to "".
+       // termsUrl: "https://agency.gov/api-terms/",
      };
 
      /* * * DON'T EDIT BELOW THIS LINE * * */
