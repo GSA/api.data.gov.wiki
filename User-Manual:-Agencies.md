@@ -157,7 +157,7 @@ You can embed the API key signup form for api.data.gov on your own developer hub
        // OPTIONAL: Set to true to verify the user's e-mail address by only
        // sending them their API key via e-mail, and not displaying it on the
        // signup confirmation web page. Defaults to false.
-       // verifyEmail: false,
+       // verifyEmail: true,
 
        // OPTIONAL: Set to false to disable sending a welcome e-mail to the
        // user after signing up. Defaults to true.
