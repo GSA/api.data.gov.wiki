@@ -32,6 +32,23 @@ There are a few different ways to use your own domain name:
   - CNAME settings: The CNAME you'll need to use won't actually be to api.data.gov directly. So please [contact us](https://api.data.gov/contact/) and we can quickly work with you to get a CNAME in place for your domain.
 - **Reverse proxying API requests on your end:** This approach is more complicated and is only recommended if your APIs are currently on a more general domain name (eg, `agency.gov/apis/*`) and you would like to use api.data.gov's services without changing your public URL endpoints. In this case, you would need to have the ability to reverse proxy certain URL paths on your agency server's end to our servers. As an example, if a user hit `agency.gov/apis/something` that would need to be reverse proxied to api.data.gov's servers. From there, we would perform our validations and assuming they pass, then send the request to your underlying API servers. This approach leads to an additional hop in network traffic (since it goes from your servers to our servers and then back to your servers), so it's not ideal (but in practice may be fine depending on where your servers are located and performance requirements).
 
+### Setting up HTTPS on your own domain name
+
+If you'd like to use your own domain name with the api.data.gov service, then we'll need to work with you to get SSL certificates in place so your own domain name can handle secure HTTPS connections (this helps keep API keys private and ensures the integrity of your data among other benefits). To get this setup:
+
+1. You'll need to get an HTTPS certificate for your own API domain name (for example, `api.agency.gov`). You may need to purchase a new certificate, or an existing wildcard certificate may work.
+2. [Contact us](https://api.data.gov/contact/) to work out the details of securely exchanging the certificate files with us, so we can install the certificate on our end. The basic steps involved:
+  1. Create a zip file containing the public key, private key, and any intermediate certificates necessary.
+  2. Encrypt the zip file with a password using the following command :
+
+    ```
+    openssl enc -aes-256-cbc -a -salt -in YOUR_CERTS.zip -out encrypted_certs.txt
+    ```
+     (If you're on a Windows machine and don't have the openssl command line tools handy, let us know)
+
+  3. E-mail us the resulting `encrypted_certs.txt` as an attachment (do not include the password in this e-mail).
+  4. Text us the password used to encrypt the file.
+
 ## Securing your API backend
 
 For production use, you likely don't want your actual API backend exposed to the public (doing so would allow users to bypass rate limits and API key requirements if they were to discover your backend's endpoint). It is therefore recommended that you restrict access to your API backend so that only api.data.gov's servers can access it.
