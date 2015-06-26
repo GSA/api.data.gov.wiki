@@ -3,6 +3,7 @@
 - [Securing your API backend](#securing-your-api-backend)
 - [Filtering analytics data for just your APIs](#filtering-analytics-data-for-just-your-apis)
 - [Caching API responses](#caching-api-responses)
+- [Setting your API's default rate limits](#setting-your-apis-default-rate-limits)
 - [Setting up per-user rate limits](#setting-up-per-user-rate-limits)
 - [Defining custom settings for specific URLs or specific types of requests](#defining-custom-settings-for-specific-urls-or-specific-types-of-requests)
 - [Embedding the API key signup form on your own documentation site](#embedding-the-api-key-signup-form-on-your-own-documentation-site)
@@ -95,6 +96,19 @@ In the admin analytics, you can filter the results to only view API usage data y
 *Note:* Caching is currently disabled on api.data.gov. We hope to have it re-enabled soon. Follow [this issue](https://github.com/18F/api.data.gov/issues/55) to find out when it will be re-enabled.
 
 api.data.gov can serve as an HTTP caching layer to prevent repetitive requests from hitting your API backend. To enable caching, your API must return HTTP headers to control the cache duration. View the [HTTP header documentation](http://nrel.github.io/api-umbrella/docs/caching/) for details on which cache headers are supported.
+
+## Setting your API's default rate limits
+
+The default rate limit for api.data.gov APIs is [1,000 requests per hour](http://api.data.gov/docs/rate-limits/). However, you're welcome to change this default value for your own APIs. The following is how you can change your default rate limits on a per API backend basis, but you can also change rate limits on [more granular segments](#defining-custom-settings-for-specific-urls-or-specific-types-of-requests) within your API backend.
+
+1. In the top menu, navigate to the "Configuration" menu and choose "API Backends".
+2. Find the API backend you want to adjust the default rate limits for, and click to edit.
+3. Under the "Global Request Settings" section choose "Custom rate limits for the "Rate Limit" field.
+4. Add your custom rate limits:
+  ![User rate limits example](images/user_rate_limits.png)
+  * *Note:* If you're allowing a user a higher hourly rate limit, we typically recommend also keeping a short duration rate limit in place too (for example, a per-second or per-15 second limit). This ensures that a user can't flood your server with all of their hourly requests every hour.
+5. Save the API backend.
+6. Publish your changes under the Configuration > Publish Changes option in order to activate your new default rate limits.
 
 ## Setting up per-user rate limits
 
