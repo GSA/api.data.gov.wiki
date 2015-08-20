@@ -20,7 +20,7 @@ As a quick example, let's step through how you might setup http://api.data.gov/g
   ![API backend example configuration](images/api_backend_example.png)
   * *Note:* Be sure to add a server to the "Backend" section with the "Add Server" section, in addition to filling out the "Backend Host" field under the "Host" section. In most cases, these will be the same value, but they may differ depending on load balancing or virtual host configuration on your API backend.
 5. Save your changes.
-6. In order for your changes to go live, the must be published. In the top menu navigate to the "Configuration" menu and pick "Publish Changes". Review your changes here and then click the big "Publish" button.
+6. In order for your changes to go live, they must be published. In the top menu navigate to the "Configuration" menu and pick "Publish Changes". Review your changes here and then click the big "Publish" button.
 
 ## Using your own domain name
 
@@ -28,9 +28,10 @@ While we can quickly get you up and running on api.data.gov by using api.data.go
 
 There are a few different ways to use your own domain name:
 
-- **CNAME a subdomain (recommended):** If you can dedicate a subdomain to API requests, this is the most straightforward approach. As an example, you might setup `api.agency.gov`. This domain name would be CNAMEd to api.data.gov's servers. We would accept requests for that domain name, and then assuming they pass our validations (api key checks, rate limiting, etc), we would then pass the requests to your underlying API servers (which should be [secured](#securing-your-api-backend) to only accept connections from api.data.gov's servers). Non-API website content (for example, a developer hub) can also be proxied to a separate destination (for example, GitHub Pages)
+- **CNAME a subdomain (recommended):** If you can dedicate a subdomain to API requests, this is the most straightforward approach. As an example, you might setup `api.agency.gov`. This domain name would be CNAMEd to api.data.gov's servers. We would accept requests for that domain name, and then assuming they pass our validations (api key checks, rate limiting, etc), we would then pass the requests to your underlying API servers (which should be [secured](#securing-your-api-backend) to only accept connections from api.data.gov's servers).
   - HTTPS: To handle SSL connections, we will need to install an SSL certificate for this specific subdomain on our servers.
   - CNAME settings: The CNAME you'll need to use won't actually be to api.data.gov directly. So please [contact us](https://api.data.gov/contact/) and we can quickly work with you to get a CNAME in place for your domain.
+  - Non-API website content (for example, a home page, documentation, or a developer hub) can also be proxied to a separate destination (for example, GitHub Pages). See [hosting website content on your CNAMEd subdomain](#hosting-website-content-on-your-cnamed-subdomain) below.
 - **Reverse proxying API requests on your end:** This approach is more complicated and is only recommended if your APIs are currently on a more general domain name (eg, `agency.gov/apis/*`) and you would like to use api.data.gov's services without changing your public URL endpoints. In this case, you would need to have the ability to reverse proxy certain URL paths on your agency server's end to our servers. As an example, if a user hit `agency.gov/apis/something` that would need to be reverse proxied to api.data.gov's servers. From there, we would perform our validations and assuming they pass, then send the request to your underlying API servers. This approach leads to an additional hop in network traffic (since it goes from your servers to our servers and then back to your servers), so it's not ideal (but in practice may be fine depending on where your servers are located and performance requirements).
 
 ### Setting up HTTPS on your own domain name
@@ -49,6 +50,27 @@ If you'd like to use your own domain name with the api.data.gov service, then we
 
   3. E-mail us the resulting `encrypted_certs.txt` as an attachment (do not include the password in this e-mail).
   4. Text us the password used to encrypt the file.
+
+### Hosting website content on your CNAMEd subdomain
+
+If you're using api.data.gov's services on your own agency's subdomain (for example, api.agency.gov) via the CNAME approach, we can also route to a different destination for general website content. This type of website content might include a home page, documentation pages, or a developer hub.
+
+To configure this, you can use the "Website Backend" section in the api.data.gov admin. Website Backends define where we will route any request that does not match one of your API Backend URLs for your domain. Website backend routing is not subject to our normal API key or rate limiting restrictions which is what makes it more suitable for routing to your website. To setup a website backend:
+
+1. In the top menu, navigate to the "Configuration" menu and pick "Website Backends".
+2. Click the "Add Website Backend" button.
+3. Here's how you would fill out the form to proxy http://api.agency.gov to a GitHub Pages hosted site (but you can also proxy to any other place where your website may be maintained, for example your own CMS server, S3 buckets, etc).
+   - Frontend Host: `api.agency.gov`
+   - Backend Protocol: `https`
+   - Backend Server: `agency.github.io` (where `agency` is your agency's GitHub organization name).
+   - Backend Port: `443`
+   - Additional configuration for GitHub Pages:
+     - Add a `CNAME` file to your GitHub Pages project containing `api.agency.gov`. See [Adding a CNAME file to your repository](https://help.github.com/articles/adding-a-cname-file-to-your-repository/) for more details.
+     - *Note:* With this approach, you may get "Page build warning" emails from GitHub Pages since `api.agency.gov` is CNAMEd to api.data.gov's servers instead of github.io directly. However, these e-mails can safely be ignored.
+4. Save your changes.
+5. In order for your changes to go live, they must be published. In the top menu navigate to the "Configuration" menu and pick "Publish Changes". Review your changes here and then click the big "Publish" button.
+
+***Note:*** Since we will only route to this website backend content if a request does not match an API, this means you must not have any API Backends matching your root URL path. So your API Backends must match more specific URL paths (eg, `/service-name/`) instead of the root path (`/`).
 
 ## Securing your API backend
 
