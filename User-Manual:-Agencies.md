@@ -115,8 +115,6 @@ In the admin analytics, you can filter the results to only view API usage data y
 
 ## Caching API responses
 
-*Note:* Caching is currently disabled on api.data.gov. We hope to have it re-enabled soon. Follow [this issue](https://github.com/18F/api.data.gov/issues/55) to find out when it will be re-enabled.
-
 api.data.gov can serve as an HTTP caching layer to prevent repetitive requests from hitting your API backend. To enable caching, your API must return HTTP headers to control the cache duration. View the [HTTP header documentation](http://nrel.github.io/api-umbrella/docs/caching/) for details on which cache headers are supported.
 
 ## Setting your API's default rate limits
