@@ -7,6 +7,7 @@
 - [Setting up per-user rate limits](#setting-up-per-user-rate-limits)
 - [Defining custom settings for specific URLs or specific types of requests](#defining-custom-settings-for-specific-urls-or-specific-types-of-requests)
 - [Embedding the API key signup form on your own documentation site](#embedding-the-api-key-signup-form-on-your-own-documentation-site)
+- [Linking to your own contact/support address](#linking-to-your-own-contactsupport-address)
 - [How to post an alert box on api.data.gov and on the individual documentation pages to notify users of upcoming status changes.](#how-to-post-an-alert-box-on-apidatagov-and-on-the-individual-documentation-pages-to-notify-users-of-upcoming-status-changes)
 
 ## Configuring your first API backend
@@ -247,6 +248,20 @@ You can embed the API key signup form for api.data.gov on your own developer hub
    <noscript>Please enable JavaScript to signup for an <a href="http://api.data.gov/">api.data.gov</a> API key.</noscript>
    ```
 3. Navigate to the webpage where you placed this snippet. You should see a signup form and be able to signup for an API key completely on your own site. Run into any issues? [File an issue](https://github.com/18F/api.data.gov/issues).
+
+## Linking to your own contact/support address
+
+In a few different places, api.data.gov will return links for users needing further support. By default, these links will lead users to https://api.data.gov/contact/, but we recommend customizing these links so that users can directly reach out to your agency if they're in need of support with your API.
+
+- If you are using the [embedded signup form](#embedding-the-api-key-signup-form-on-your-own-documentation-site), ensure you fill out the `contactUrl` option. Set this to either a URL or e-mail address users should use for contacting you about your API. This will be used in support links given to the user during API key signup and in the e-mail they receive after signup.
+- For each API Backend you have configured in the api.data.gov admin, customize the URLs returned in error messages. Under Advanced Settings > Error Data fill out the "Common (All Errors)" field with something like:
+
+  ```yaml
+  contact_url: https://api.agency.gov/contact/
+  signup_url: https://api.agency.gov/signup/
+  ```
+
+  For `contact_url` either a URL or e-mail address can be given. These options will customize the links returned in API error messages if the API call is being rejected by api.data.gov (if the user doesn't pass in a valid API key, they are over rate limits, their API key has been disabled, etc).
 
 ## How to post an alert box on api.data.gov and on the individual documentation pages to notify users of upcoming status changes.
 
