@@ -253,7 +253,13 @@ You can embed the API key signup form for api.data.gov on your own developer hub
 
 In a few different places, api.data.gov will return links for users needing further support. By default, these links will lead users to https://api.data.gov/contact/, but we recommend customizing these links so that users can directly reach out to your agency if they're in need of support with your API.
 
-- If you are using the [embedded signup form](#embedding-the-api-key-signup-form-on-your-own-documentation-site), ensure you fill out the `contactUrl` option. Set this to either a URL or e-mail address users should use for contacting you about your API. This will be used in support links given to the user during API key signup and in the e-mail they receive after signup.
+- If you are using the [embedded signup form](#embedding-the-api-key-signup-form-on-your-own-documentation-site), ensure you fill out the `contactUrl` option with something like:
+
+  ```js
+  contactUrl: 'https://api.agency.gov/contact/',
+  ```
+
+  Set `contactUrl` to either a URL or e-mail address users should use for contacting you about your API. This will be used in support links given to the user during API key signup and in the e-mail they receive after signup.
 - For each API Backend you have configured in the api.data.gov admin, customize the URLs returned in error messages. Under Advanced Settings > Error Data fill out the "Common (All Errors)" field with something like:
 
   ```yaml
