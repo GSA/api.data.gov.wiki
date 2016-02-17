@@ -1,6 +1,7 @@
 - [Configuring your first API backend](#configuring-your-first-api-backend)
 - [Using your own domain name](#using-your-own-domain-name)
 - [Securing your API backend](#securing-your-api-backend)
+- [Adding admins](#adding-admins)
 - [Filtering analytics data for just your APIs](#filtering-analytics-data-for-just-your-apis)
 - [Caching API responses](#caching-api-responses)
 - [Setting your API's default rate limits](#setting-your-apis-default-rate-limits)
@@ -105,6 +106,10 @@ There are a variety of ways to restrict access. One of the common approaches is 
 
 * Application
   * You could also implement this type of access control in your API application. Just be sure you check the actual IP address of the connection, and do not use a function that parses the `X-Forwarded-For` header.
+
+## Adding admins
+
+Adding new admin accounts (i.e. other users who can view analytics, set rate limits, etc.) is a snap. Assuming *your* role has appropriate permissions, select the Users > Admin Accounts from the top menu. Then, click the "Add New Admin" button. Enter the user's email address as their Username and select an appropriate permissions group (there may be only one option). After clicking "Save", the user will be able to log in to https://api.data.gov/admin .
 
 ## Filtering analytics data for just your APIs
 
