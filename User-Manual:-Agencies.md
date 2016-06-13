@@ -31,27 +31,16 @@ While we can quickly get you up and running on api.data.gov by using api.data.go
 There are a few different ways to use your own domain name:
 
 - **CNAME a subdomain (recommended):** If you can dedicate a subdomain to API requests, this is the most straightforward approach. As an example, you might setup `api.agency.gov`. This domain name would be CNAMEd to api.data.gov's servers. We would accept requests for that domain name, and then assuming they pass our validations (api key checks, rate limiting, etc), we would then pass the requests to your underlying API servers (which should be [secured](#securing-your-api-backend) to only accept connections from api.data.gov's servers).
-  - HTTPS: To handle SSL connections, we will need to install an SSL certificate for this specific subdomain on our servers.
   - CNAME settings: The CNAME you'll need to use won't actually be to api.data.gov directly. So please [contact us](https://api.data.gov/contact/) and we can quickly work with you to get a CNAME in place for your domain.
+  - HTTPS: We will automatically handle SSL registration and renewal for your API subdomain after the CNAME is setup. No need to purchase or send us SSL certificates.
   - Non-API website content (for example, a home page, documentation, or a developer hub) can also be proxied to a separate destination (for example, GitHub Pages). See [hosting website content on your CNAMEd subdomain](#hosting-website-content-on-your-cnamed-subdomain) below.
 - **Reverse proxying API requests on your end:** This approach is more complicated and is only recommended if your APIs are currently on a more general domain name (eg, `agency.gov/apis/*`) and you would like to use api.data.gov's services without changing your public URL endpoints. In this case, you would need to have the ability to reverse proxy certain URL paths on your agency server's end to our servers. As an example, if a user hit `agency.gov/apis/something` that would need to be reverse proxied to api.data.gov's servers. From there, we would perform our validations and assuming they pass, then send the request to your underlying API servers. This approach leads to an additional hop in network traffic (since it goes from your servers to our servers and then back to your servers), so it's not ideal (but in practice may be fine depending on where your servers are located and performance requirements).
 
 ### Setting up HTTPS on your own domain name
 
-If you'd like to use your own domain name with the api.data.gov service, then we'll need to work with you to get SSL certificates in place so your own domain name can handle secure HTTPS connections (this helps keep API keys private and ensures the integrity of your data among other benefits). To get this setup:
+We can now automatically handle SSL certificate registration and renewal for custom domains CNAMEd to our service. There's no need to purchase or send us SSL certificates.
 
-1. You'll need to get an HTTPS certificate for your own API domain name (for example, `api.agency.gov`). You may need to purchase a new certificate, or an existing wildcard certificate may work.
-2. [Contact us](https://api.data.gov/contact/) to work out the details of securely exchanging the certificate files with us, so we can install the certificate on our end. The basic steps involved:
-  1. Create a zip file containing the public key, private key, and any intermediate certificates necessary.
-  2. Encrypt the zip file with a password using the following command :
-
-    ```
-    openssl enc -aes-256-cbc -a -salt -in YOUR_CERTS.zip -out encrypted_certs.txt
-    ```
-     (If you're on a Windows machine and don't have the openssl command line tools handy, let us know)
-
-  3. E-mail us the resulting `encrypted_certs.txt` as an attachment (do not include the password in this e-mail).
-  4. Text us the password used to encrypt the file.
+If you're an existing agency partner who has previously sent us custom SSL certificates, you may also switch to the new automatic SSL. In order to switch, the CNAME record you're using for your domain will simply need to be changed, so [contact us](https://api.data.gov/contact/) for further instructions.
 
 ### Hosting website content on your CNAMEd subdomain
 
