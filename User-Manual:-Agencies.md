@@ -42,6 +42,11 @@ We can now automatically handle SSL certificate registration and renewal for cus
 
 If you're an existing agency partner who has previously sent us custom SSL certificates, you may also switch to the new automatic SSL. In order to switch, the CNAME record you're using for your domain will simply need to be changed, so [contact us](https://api.data.gov/contact/) for further instructions.
 
+If you're migrating an existing domain to use our automatic SSL, 
+
+- Clients must support [SNI](https://en.wikipedia.org/wiki/Server_Name_Indication): Nearly all clients support SNI, so in our experience, this hasn't been much of a compatibility issue. *(If you must be compatible with clients that do not support SNI, there are some workarounds, so let us know.)* 
+- Clients must trust [Let's Encrypt certificates](https://letsencrypt.org/docs/certificate-compatibility/): Nearly all clients support Let's Encrypt's certificates, so in our experience, this hasn't been much of a compatibility issue. Until July 2016, Java based API clients might have lacked support, but the latest JVM updates now trust Let's Encrypt.
+
 ### Hosting website content on your CNAMEd subdomain
 
 If you're using api.data.gov's services on your own agency's subdomain (for example, api.agency.gov) via the CNAME approach, we can also route to a different destination for general website content. This type of website content might include a home page, documentation pages, or a developer hub.
