@@ -6,6 +6,7 @@
 - [Caching API responses](#caching-api-responses)
 - [Setting your API's default rate limits](#setting-your-apis-default-rate-limits)
 - [Setting up per-user rate limits](#setting-up-per-user-rate-limits)
+- [Client-side API key rate limits](#client-side-api-key-rate-limits)
 - [Defining custom settings for specific URLs or specific types of requests](#defining-custom-settings-for-specific-urls-or-specific-types-of-requests)
 - [Embedding the API key signup form on your own documentation site](#embedding-the-api-key-signup-form-on-your-own-documentation-site)
 - [Linking to your own contact/support address](#linking-to-your-own-contactsupport-address)
@@ -141,6 +142,18 @@ You can manage a specific API user's rate limits if you wish to grant an individ
   ![User rate limits example](images/user_rate_limits.png)
   * *Note:* If you're allowing a user a higher hourly rate limit, we typically recommend also keeping a short duration rate limit in place too (for example, a per-second or per-15 second limit). This ensures that a user can't flood your server with all of their hourly requests every hour.
 5. Save the user. Their higher rate limits should immediately be in place.
+
+## Client-side API key rate limits
+
+For applications that wish to embed the API key client-side (for example, compiled into a mobile app or used in JavaScript ajax queries), then you may want to adjust the API key's rate limits to make it more suitable for client-side usage. The general recommendations for these type of keys are:
+
+- **Custom rate limit:** Assign a [custom rate limit](#setting-up-per-user-rate-limits) to the API key.
+- **Rate limit by IP address:** Under "Custom Rate Limits," choose "IP Address" for the "Limit By" option. This gives each distinct IP address its own bucket of requests to count against (despite sharing the same API key as other users).
+  - For example, if you created a custom rate limit of 100 requests per hour limited by IP address, then the IP address `192.168.100.1` could make 100 requests with the API key, and `192.168.100.2` could also make 100 requests with the same API key in the same hour.
+  - This makes the API key more suitable for situations where a single API key is being embedded in an application. For example, in a mobile app, this gives each unique IP address its own limit, while still using the same application API key.
+  - For mobile applications you can roughly imagine each IP address might correspond to a single end-user. However, also be aware that many corporate environments funnel multiple users through a single IP address, so be aware of that when defining rate limits (so account for more than 1 user coming from a single IP when estimating the needed IP rate limits).
+  - This approach of limiting by IP address usually allows for the API key's limits to grow according to how popular the app becomes. For example, a rate limit of 100 requests per hour per IP address could serve 10 end users of a mobile application or 10,000 end users of a mobile application in the same way (assuming you don't expect any single IP to make more than 100 requests per hour). But if you're worried about unbounded growth if an application does become very popular, then you can still apply secondary limits based on the API key.
+- **HTTP Referer Restrictions:** If this API key is going to be used in a web app where Ajax queries are made directly to the API, then you can also limit the API key so it can only be used from specific websites. See the tooltip under "Restrict Access to HTTP Referers" for more details.
 
 ## Defining custom settings for specific URLs or specific types of requests
 
