@@ -1,4 +1,7 @@
-Here's some details on what's new in the upcoming update to the api.data.gov service.
+
+
+
+# October 2014 
 
 ## Per-Agency Admin Permissions
 When you login, you should now only see your own APIs throughout the admin. This means only your team can modify your API backend configuration and view analytics for your API. You can also create new admin accounts that can only view analytics or accounts that can only manage api keys (while keeping the ability to modify API backend configuration more limited). Permissions can also be granted on a more granular basis within your API, so if you wanted other admins within your organization to only be able to manage only a subset of your APIs, that's now possible. There's a lot here with the new admin permissions that we think will deliver the flexibility you all need. We'll be sending out more details and writing up documentation on the ins-and-outs of this system.
