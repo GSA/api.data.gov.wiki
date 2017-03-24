@@ -4,7 +4,7 @@
 ## Usage Tiers 
 
 
-| Tier  | Free Tier  | Low Paid Tier  |  Low Paid Tier  |
+| Tier  | Free Tier  | Low Paid Tier  |  High Paid Tier  |
 |---|---|---|---|
 |  Price | Free  | $25,000/year  | $80,000/year  |
 |  Developer Keys | Unlimited  | Unlimited  | Unlimited  |
