@@ -33,7 +33,7 @@ Everything in this section needs to be completed before the project will be sche
 
 ##### Technical
 
-- [ ] Enable [protected branches](https://help.github.com/articles/about-protected-branches/) for the project repositor(ies).
+- [x] Enable [protected branches](https://help.github.com/articles/about-protected-branches/) for the project repositor(ies).
     * Get admin access via #admins-github, if needed.
 - [ ] Ensure that a staging environment is fully set up.
     * This should be as [production](https://pages.18f.gov/before-you-ship/infrastructure/)-like as possible.
