@@ -97,3 +97,16 @@ Issue #90 for coordinating this.
 4) Involvement with Team   
   
 This seems to be on track.  
+
+
+=======================
+
+  *   Do you have access to this private repo? https://github.com/18F/api.data.gov-ops If not, we'll need to get you access. This contains all our Cloud Formation and Chef stuff, along with more documentation on running our systems.
+  *   If Gray hasn't already added you, we'll want to add you to the api.data.gov@gsa.gov e-mail distribution list.
+  *   Code base: https://github.com/NREL/api-umbrella
+     *   Lua-based proxy code: https://github.com/NREL/api-umbrella/tree/master/src/api-umbrella/proxy
+     *   Rails admin APIs app: https://github.com/NREL/api-umbrella/tree/master/src/api-umbrella/web-app
+     *   Ember.js Admin UI: Currently here (embedded inside the Rails app): https://github.com/NREL/api-umbrella/tree/master/src/api-umbrella/web-app/app/assets/javascripts/admin However, the Rails and Ember upgrade I'm working on has shifted the location here (it's a standalone Ember.js app): https://github.com/NREL/api-umbrella/tree/admin-and-rails-upgrade/src/api-umbrella/admin-ui I'm hoping to merge those upgrades into master sometime soonish, so hopefully this will be a bit cleaner soon.
+  *   I'll get you push access to the NREL/api-umbrella repo.
+  *   High-level architecture: https://api-umbrella.readthedocs.io/en/latest/developer/architecture.html
+  *   Development setup using Vagrant: https://api-umbrella.readthedocs.io/en/latest/developer/dev-setup.html
