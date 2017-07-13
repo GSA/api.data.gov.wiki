@@ -73,7 +73,39 @@ To configure this, you can use the "Website Backend" section in the api.data.gov
 
 For production use, you likely don't want your actual API backend exposed to the public (doing so would allow users to bypass rate limits and API key requirements if they were to discover your backend's endpoint). It is therefore recommended that you restrict access to your API backend so that only api.data.gov's servers can access it.
 
-There are a variety of ways to restrict access. One of the common approaches is to only allow api.data.gov's server IP addresses to access your API backend. Here's a few general examples of how to restrict access by IP addresses to get you started:
+There are a variety of ways to restrict access. Here are some common approaches:
+
+### HTTP Basic Authentication
+
+This strategy involves protecting your underlying API backend with HTTP Basic Authentication. You can then configure api.data.gov to add the needed authentication credentials to each request before api.data.gov passes the request to your API backend. In this setup, api.data.gov has knowledge of the needed credentials to access your API, but public users will never see these credentials, since they're only present on the request from api.data.gov to your API backend.
+
+To set this up:
+
+1. **Add HTTP Basic Authentication requirements to your API backend:** Setup your API backend to require HTTP Basic Auth for accessing it directly. This can be done in your web server (e.g., [Apache](http://httpd.apache.org/docs/current/howto/auth.html#gettingitworking), [nginx](https://www.nginx.com/resources/admin-guide/restricting-access-auth-basic/)) or in your web application (e.g., [Ruby on Rails](http://api.rubyonrails.org/classes/ActionController/HttpAuthentication/Basic.html)).
+1. **Configure api.data.gov to add HTTP basic authentication requests:**
+  - Login to the [api.data.gov admin](https://api.data.gov/admin/#/apis).
+  - Navigate to Configuration > API Backends and edit your API backend.
+  - Under "Global Request Settings" fill in the "HTTP Basic Authentication" field with `username:password` (so, for example, if my username was "johndoe" and my password was "supersecret", then I would fill in `johndoe:supersecret`).
+  - Save and then publish your changes.
+
+### Secret HTTP Header Token
+
+This strategy involves protecting your underlying API backend with a custom token that can be passed via a HTTP header. You can then configure api.data.gov to add the needed HTTP header and token to each request before api.data.gov passes the request to your API backend. In this setup, api.data.gov has knowledge of the needed token to access your API, but public users will never see the token, since its only present on the request from api.data.gov to your API backend.
+
+To set this up:
+
+1. **Add secret token requirements to your API backend:** Setup your API backend to require a secret token to be passed via a custom HTTP header for accessing it directly. This is probably easiest to implement in your web application. For example, you might check that the `X-Secret-Token` HTTP header has a value of `foobar` in order to directly access your API.
+1. **Configure api.data.gov to add HTTP basic authentication requests:**
+  - Login to the [api.data.gov admin](https://api.data.gov/admin/#/apis).
+  - Navigate to Configuration > API Backends and edit your API backend.
+  - Under "Global Request Settings" fill in the "Set Request Headers" field with `Header: value` (so, for example, if my API backend required the "X-Secret-Token" HTTP header to have a value of "foobar", then I would fill in `X-Secret-Token: foobar`).
+  - Save and then publish your changes.
+
+### IP Based Restrictions
+
+***Note:*** *Our IPs might be changing in the future, so we're starting to steer people away from this approach (so you won't have to change IPs soon). However, if you prefer or require IP based restrictions, we can still share our IPs, and we'll be sure to give you ample notification if our IPs do change).*
+
+One of the common approaches is to only allow api.data.gov's server IP addresses to access your API backend. Here's a few general examples of how to restrict access by IP addresses to get you started:
 
 *Note:* These examples use `1.2.3.4` and `1.2.3.5` as example IPs. [Contact us](https://api.data.gov/contact/#contact) directly for the real api.data.gov IP addresses in use (and if we ever add or change IP addresses, we'll be sure to give you ample notification).
 
@@ -85,7 +117,7 @@ There are a variety of ways to restrict access. One of the common approaches is 
   Allow from 1.2.3.5
   ```
 
-* Nginx
+* nginx
   ```
   allow 1.2.3.4;
   allow 1.2.3.5;
