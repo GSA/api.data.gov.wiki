@@ -1,7 +1,7 @@
 - [Configuring your first API backend](#configuring-your-first-api-backend)
 - [Using your own domain name](#using-your-own-domain-name)
 - [Securing your API backend](#securing-your-api-backend)
-- [Adding admins](#adding-admins)
+- [Managing admins](#managing-admins)
 - [Filtering analytics data for just your APIs](#filtering-analytics-data-for-just-your-apis)
 - [Caching API responses](#caching-api-responses)
 - [Setting your API's default rate limits](#setting-your-apis-default-rate-limits)
@@ -134,9 +134,16 @@ One of the common approaches is to only allow api.data.gov's server IP addresses
 * Application
   * You could also implement this type of access control in your API application. Just be sure you check the actual IP address of the connection, and do not use a function that parses the `X-Forwarded-For` header.
 
-## Adding admins
+## Managing admins
 
-Adding new admin accounts (i.e. other users who can view analytics, set rate limits, etc.) is a snap. Assuming *your* role has appropriate permissions, select the Users > Admin Accounts from the top menu. Then, click the "Add New Admin" button. Enter the user's email address as their Username and select an appropriate permissions group (there may be only one option). After clicking "Save", the user will be able to log in to https://api.data.gov/admin .
+If you need to add, edit, or remove agency admin accounts (i.e. other users who can view analytics, set rate limits, etc.), please email [api.data.gov@gsa.gov](mailto:api.data.gov@gsa.gov) and we'll make the change for you right away.   
+
+When you email, be sure to include the email address of the user account(s) at issue and to clarify whether they should have: 
+* Agency-wide view-only access to the API analytics (recommended)
+* API-specific view-only access to the API analytics of a certain API
+* Configuration access to manage the api.data.gov configuration of a certain API
+
+We will write you back shortly thereafter to confirm the change.  
 
 ## Filtering analytics data for just your APIs
 
