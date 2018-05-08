@@ -10,6 +10,8 @@
 - [Defining custom settings for specific URLs or specific types of requests](#defining-custom-settings-for-specific-urls-or-specific-types-of-requests)
 - [Embedding the API key signup form on your own documentation site](#embedding-the-api-key-signup-form-on-your-own-documentation-site)
 - [Linking to your own contact/support address](#linking-to-your-own-contactsupport-address)
+- [API Key Creation API](#api-key-creation-api)
+- [Admin APIs](#admin-apis)
 - [How to post an alert box on api.data.gov and on the individual documentation pages to notify users of upcoming status changes.](#how-to-post-an-alert-box-on-apidatagov-and-on-the-individual-documentation-pages-to-notify-users-of-upcoming-status-changes)
 
 ## Configuring your first API backend
@@ -323,6 +325,47 @@ In a few different places, api.data.gov will return links for users needing furt
   ```
 
   For `contact_url` either a URL or e-mail address can be given. These options will customize the links returned in API error messages if the API call is being rejected by api.data.gov (if the user doesn't pass in a valid API key, they are over rate limits, their API key has been disabled, etc).
+
+## API Key Creation API
+
+Creating new API keys is powered by an API. We provide a [default signup form](#embedding-the-api-key-signup-form-on-your-own-documentation-site) utilizing this API that can easily be embedded on your own website for most use-cases. However, if you'd like further control over the signup process, or would like to integrate it into other tools, you can use the underlying API. To use this API:
+
+1. Create a special API key for use in calling this key creation API.
+    - Login to the [api.data.gov admin](https://api.data.gov/admin/#/api_users).
+    - Navigate to the Users > API Users and click on the "Add New API User" button.
+    - Fill out the form normally, while customizing the following fields:
+      - Roles: Add the `api-umbrella-key-creator` role. This is required for this API key to have permissions to create further API keys.
+      - If you're going to use this API key to perform registrations from a client-side JavaScript app, then also be sure to customize the "Rate Limits" and "Restrict Access to HTTP Referers" as described in [Embedding the API key signup form on your own documentation site](#embedding-the-api-key-signup-form-on-your-own-documentation-site) (but this key will only be used in server-side applications, then customizing these may not be necessary).
+    - Save the new API user, and make note of this API key.
+2. Use this special API key to call the API endpoint to create further API keys. Here's an example using curl:
+
+    ```sh
+    curl 'https://api.data.gov/api-umbrella/v1/users.json?api_key=YOUR_API_KEY_WITH_KEY_CREATOR_ROLE' \
+      -H 'Content-Type: application/json' \
+      -H 'Accept: application/json' \
+      --verbose \
+      --data '{
+      "user": {
+        "first_name": "Steve",
+        "last_name": "McQueen",
+        "email": "steve.mcqueen@example.com",
+        "terms_and_conditions": true,
+        "registration_source": "my_agency_site"
+      },
+      "options": {
+        "contact_url": "https://my-agency.gov/contact/",
+        "send_welcome_email": true,
+        "verify_email": false,
+        "email_from_name": "My Agency APIs",
+        "example_api_url": "https://my-agency.gov/api/example?api_key={{api_key}}"
+      }
+    }'
+    ```
+
+## Admin APIs
+
+Everything you can do within the api.data.gov admin interface is powered by an API. If you wish access this admin functionality programmatically (for example, to pull analytics data via an API call), you can do so using the [API Umbrella REST API](https://api-umbrella.readthedocs.io/en/latest/admin/api.html) (note that an API key and the `X-Admin-Auth-Token` header with your own admin credentials must be supplied). The root URL for API requests will be `https://api.data.gov/api-umbrella/v1/*`.
+
 
 ## How to post an alert box on api.data.gov and on the individual documentation pages to notify users of upcoming status changes.
 
