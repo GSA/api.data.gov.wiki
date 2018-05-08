@@ -23,7 +23,7 @@ As a quick example, let's step through how you might setup http://api.data.gov/g
 3. Click the "Add API Backend" button.
 4. Here's how you would fill out the form to proxy http://api.data.gov/google/whatever to http://maps.googleapis.com/whatever as an example API backend:
   ![API backend example configuration](images/api_backend_example.png)
-  * *Note:* Be sure to add a server to the "Backend" section with the "Add Server" section, in addition to filling out the "Backend Host" field under the "Host" section. In most cases, these will be the same value, but they may differ depending on load balancing or virtual host configuration on your API backend.
+    * *Note:* Be sure to add a server to the "Backend" section with the "Add Server" section, in addition to filling out the "Backend Host" field under the "Host" section. In most cases, these will be the same value, but they may differ depending on load balancing or virtual host configuration on your API backend.
 5. Save your changes.
 6. In order for your changes to go live, they must be published. In the top menu navigate to the "Configuration" menu and pick "Publish Changes". Review your changes here and then click the big "Publish" button.
 
@@ -85,10 +85,10 @@ To set this up:
 
 1. **Add HTTP Basic Authentication requirements to your API backend:** Setup your API backend to require HTTP Basic Auth for accessing it directly. This can be done in your web server (e.g., [Apache](http://httpd.apache.org/docs/current/howto/auth.html#gettingitworking), [nginx](https://www.nginx.com/resources/admin-guide/restricting-access-auth-basic/)) or in your web application (e.g., [Ruby on Rails](http://api.rubyonrails.org/classes/ActionController/HttpAuthentication/Basic.html)).
 1. **Configure api.data.gov to add HTTP basic authentication requests:**
-  - Login to the [api.data.gov admin](https://api.data.gov/admin/#/apis).
-  - Navigate to Configuration > API Backends and edit your API backend.
-  - Under "Global Request Settings" fill in the "HTTP Basic Authentication" field with `username:password` (so, for example, if my username was "johndoe" and my password was "supersecret", then I would fill in `johndoe:supersecret`).
-  - Save and then publish your changes.
+    - Login to the [api.data.gov admin](https://api.data.gov/admin/#/apis).
+    - Navigate to Configuration > API Backends and edit your API backend.
+    - Under "Global Request Settings" fill in the "HTTP Basic Authentication" field with `username:password` (so, for example, if my username was "johndoe" and my password was "supersecret", then I would fill in `johndoe:supersecret`).
+    - Save and then publish your changes.
 
 ### Secret HTTP Header Token
 
@@ -98,10 +98,10 @@ To set this up:
 
 1. **Add secret token requirements to your API backend:** Setup your API backend to require a secret token to be passed via a custom HTTP header for accessing it directly. This is probably easiest to implement in your web application. For example, you might check that the `X-Secret-Token` HTTP header has a value of `foobar` in order to directly access your API.
 1. **Configure api.data.gov to add HTTP basic authentication requests:**
-  - Login to the [api.data.gov admin](https://api.data.gov/admin/#/apis).
-  - Navigate to Configuration > API Backends and edit your API backend.
-  - Under "Global Request Settings" fill in the "Set Request Headers" field with `Header: value` (so, for example, if my API backend required the "X-Secret-Token" HTTP header to have a value of "foobar", then I would fill in `X-Secret-Token: foobar`).
-  - Save and then publish your changes.
+    - Login to the [api.data.gov admin](https://api.data.gov/admin/#/apis).
+    - Navigate to Configuration > API Backends and edit your API backend.
+    - Under "Global Request Settings" fill in the "Set Request Headers" field with `Header: value` (so, for example, if my API backend required the "X-Secret-Token" HTTP header to have a value of "foobar", then I would fill in `X-Secret-Token: foobar`).
+    - Save and then publish your changes.
 
 ### IP Based Restrictions
 
@@ -168,7 +168,7 @@ The default rate limit for api.data.gov APIs is [1,000 requests per hour](http:/
 3. Under the "Global Request Settings" section choose "Custom rate limits for the "Rate Limit" field.
 4. Add your custom rate limits:
   ![User rate limits example](images/user_rate_limits.png)
-  * *Note:* If you're allowing a user a higher hourly rate limit, we typically recommend also keeping a short duration rate limit in place too (for example, a per-second or per-15 second limit). This ensures that a user can't flood your server with all of their hourly requests every hour.
+    * *Note:* If you're allowing a user a higher hourly rate limit, we typically recommend also keeping a short duration rate limit in place too (for example, a per-second or per-15 second limit). This ensures that a user can't flood your server with all of their hourly requests every hour.
 5. Save the API backend.
 6. Publish your changes under the Configuration > Publish Changes option in order to activate your new default rate limits.
 
@@ -181,7 +181,7 @@ You can manage a specific API user's rate limits if you wish to grant an individ
 3. Under the "Rate Limiting" section choose "Custom rate limits" for the "Rate Limit" field.
 4. Add your custom rate limits:
   ![User rate limits example](images/user_rate_limits.png)
-  * *Note:* If you're allowing a user a higher hourly rate limit, we typically recommend also keeping a short duration rate limit in place too (for example, a per-second or per-15 second limit). This ensures that a user can't flood your server with all of their hourly requests every hour.
+    * *Note:* If you're allowing a user a higher hourly rate limit, we typically recommend also keeping a short duration rate limit in place too (for example, a per-second or per-15 second limit). This ensures that a user can't flood your server with all of their hourly requests every hour.
 5. Save the user. Their higher rate limits should immediately be in place.
 
 ## Client-side API key rate limits
@@ -209,97 +209,97 @@ Inside the API Backend configuration, this is under the "Sub-URL Request Setting
 You can embed the API key signup form for api.data.gov on your own developer hub. Here is an [example](http://gsa.github.io/auctions_api/key) of the embedded signup form in action. To place the signup form on your own website embed this snippet of code on your site
 
 1. Create a special API key for use with this signup form:
-  - [Signup](https://api.data.gov/signup/) for a new API key. Make note of this API key.
-  - Login to the [api.data.gov admin](https://api.data.gov/admin/#/api_users).
-  - Navigate to the Users > API Users, find the user you just signed up as, and click on it to edit.
-  - Under rate limiting and permissions make the following changes:
-    - Rate Limit: Custom rate limits. Define custom per minute and per hour rate limits (see screenshot below for an example)
-    - Limit By: Rate limit by IP address
-    - Roles: `api-umbrella-key-creator`
-    - Restrict Access to HTTP Referers: `*//your-site.gov/*`
-      - This must be the domain name where you'll embed the signup form on. You can list multiple domains separated by new lines, so if you have multiple places where your signup form is embedded (particularly during development or testing), you may specify multiple acceptable referrers:
-       ```
-       *//your-site.gov/*
-       *//agency.github.io/*
-       *//localhost/*
-       ```
-      - This restriction will prevent your API key from being used on another signup form on another web page. This simply helps prevent casual/accidental reuse of your API key, since this API key will be public.
-    - Your configuration should look something like:
-      [![API key configuration for embedded form usage](images/embed_special_key_example.png)](images/embed_special_key_example.png)
-  - Save the user.
+    - [Signup](https://api.data.gov/signup/) for a new API key. Make note of this API key.
+    - Login to the [api.data.gov admin](https://api.data.gov/admin/#/api_users).
+    - Navigate to the Users > API Users, find the user you just signed up as, and click on it to edit.
+    - Under rate limiting and permissions make the following changes:
+      - Rate Limit: Custom rate limits. Define custom per minute and per hour rate limits (see screenshot below for an example)
+      - Limit By: Rate limit by IP address
+      - Roles: `api-umbrella-key-creator`
+      - Restrict Access to HTTP Referers: `*//your-site.gov/*`
+        - This must be the domain name where you'll embed the signup form on. You can list multiple domains separated by new lines, so if you have multiple places where your signup form is embedded (particularly during development or testing), you may specify multiple acceptable referrers:
+           ```
+           *//your-site.gov/*
+           *//agency.github.io/*
+           *//localhost/*
+           ```
+        - This restriction will prevent your API key from being used on another signup form on another web page. This simply helps prevent casual/accidental reuse of your API key, since this API key will be public.
+      - Your configuration should look something like:
+        [![API key configuration for embedded form usage](images/embed_special_key_example.png)](images/embed_special_key_example.png)
+    - Save the user.
 2. <a name="signup-embed-snippet"></a>Embed the following snippet of code on your own website. A couple of notes:
-  - Be sure to replace the three variables at the top, `registrationSource`, `apiKey`, and `exampleApiUrl`.
-  - If you're embedding this snippet on a GitHub Pages website (that uses Jekyll), you must wrap the entire snippet between Jekyll raw tags: `{% raw %} ... snippet goes here ... {% endraw %}`.
-   ```html
-   <div id="apidatagov_signup">Loading signup form...</div>
-   <script type="text/javascript">
-     /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
-     var apiUmbrellaSignupOptions = {
-       // Pick a short, unique name to identify your site, like 'gsa-auctions'
-       // in this example.
-       registrationSource: 'gsa-auctions',
+    - Be sure to replace the three variables at the top, `registrationSource`, `apiKey`, and `exampleApiUrl`.
+    - If you're embedding this snippet on a GitHub Pages website (that uses Jekyll), you must wrap the entire snippet between Jekyll raw tags: `{% raw %} ... snippet goes here ... {% endraw %}`.
+       ```html
+       <div id="apidatagov_signup">Loading signup form...</div>
+       <script type="text/javascript">
+         /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
+         var apiUmbrellaSignupOptions = {
+           // Pick a short, unique name to identify your site, like 'gsa-auctions'
+           // in this example.
+           registrationSource: 'gsa-auctions',
 
-       // Enter the API key you signed up for and specially configured for this
-       // API key signup embed form.
-       apiKey: 'YOUR_KEY_HERE',
+           // Enter the API key you signed up for and specially configured for this
+           // API key signup embed form.
+           apiKey: 'YOUR_KEY_HERE',
 
-       // Provide an example URL you want to show to users after they signup.
-       // This can be any API endpoint on your server, and you can use the
-       // special {{api_key}} variable to automatically substitute in the API
-       // key the user just signed up for.
-       exampleApiUrl: 'https://api.data.gov/gsa/auctions?api_key={{api_key}}&format=JSON'
+           // Provide an example URL you want to show to users after they signup.
+           // This can be any API endpoint on your server, and you can use the
+           // special {{api_key}} variable to automatically substitute in the API
+           // key the user just signed up for.
+           exampleApiUrl: 'https://api.data.gov/gsa/auctions?api_key={{api_key}}&format=JSON'
 
-       // OPTIONAL: Provide extra content to display on the signup confirmation
-       // page. This will be displayed below the user's API key and the example
-       // API URL are shown. HTML is allowed. Defaults to ""
-       // signupConfirmationMessage: '',
+           // OPTIONAL: Provide extra content to display on the signup confirmation
+           // page. This will be displayed below the user's API key and the example
+           // API URL are shown. HTML is allowed. Defaults to ""
+           // signupConfirmationMessage: '',
 
-       // OPTIONAL: Provide a URL to your own contact page to link to for user
-       // support. Defaults to "https://api.data.gov/contact/"
-       // contactUrl: 'https://agency.gov/example',
+           // OPTIONAL: Provide a URL to your own contact page to link to for user
+           // support. Defaults to "https://api.data.gov/contact/"
+           // contactUrl: 'https://agency.gov/example',
 
-       // OPTIONAL: Set to true to verify the user's e-mail address by only
-       // sending them their API key via e-mail, and not displaying it on the
-       // signup confirmation web page. Defaults to false.
-       // verifyEmail: true,
+           // OPTIONAL: Set to true to verify the user's e-mail address by only
+           // sending them their API key via e-mail, and not displaying it on the
+           // signup confirmation web page. Defaults to false.
+           // verifyEmail: true,
 
-       // OPTIONAL: Set to false to disable sending a welcome e-mail to the
-       // user after signing up. Defaults to true.
-       // sendWelcomeEmail: false,
+           // OPTIONAL: Set to false to disable sending a welcome e-mail to the
+           // user after signing up. Defaults to true.
+           // sendWelcomeEmail: false,
 
-       // OPTIONAL: Provide the name of your developer site. This will appear
-       // in the subject of the welcome e-mail as "Your {{siteName}} API key".
-       // Defaults to "api.data.gov".
-       // siteName: 'Agency Developer Network',
+           // OPTIONAL: Provide the name of your developer site. This will appear
+           // in the subject of the welcome e-mail as "Your {{siteName}} API key".
+           // Defaults to "api.data.gov".
+           // siteName: 'Agency Developer Network',
 
-       // OPTIONAL: Provide a custom sender name for who the welcome email
-       // appears from. The actual address will be "noreply@api.data.gov", but
-       // this will change the name of the displayed sender in this fashion:
-       // "{{emailFromName}} <noreply@api.data.gov>". Defaults to "".
-       // emailFromName: 'Agency Developer Network',
+           // OPTIONAL: Provide a custom sender name for who the welcome email
+           // appears from. The actual address will be "noreply@api.data.gov", but
+           // this will change the name of the displayed sender in this fashion:
+           // "{{emailFromName}} <noreply@api.data.gov>". Defaults to "".
+           // emailFromName: 'Agency Developer Network',
 
-       // OPTIONAL: Provide an extra input field to ask for the user's website.
-       // Defaults to false.
-       // websiteInput: true,
+           // OPTIONAL: Provide an extra input field to ask for the user's website.
+           // Defaults to false.
+           // websiteInput: true,
 
-       // OPTIONAL: Provide an extra checkbox asking the user to agree to terms
-       // and conditions before signing up. Defaults to false.
-       // termsCheckbox: true,
+           // OPTIONAL: Provide an extra checkbox asking the user to agree to terms
+           // and conditions before signing up. Defaults to false.
+           // termsCheckbox: true,
 
-       // OPTIONAL: If the terms & conditions checkbox is enabled, link to this
-       // URL for your API's terms & conditions. Defaults to "".
-       // termsUrl: "https://agency.gov/api-terms/",
-     };
+           // OPTIONAL: If the terms & conditions checkbox is enabled, link to this
+           // URL for your API's terms & conditions. Defaults to "".
+           // termsUrl: "https://agency.gov/api-terms/",
+         };
 
-     /* * * DON'T EDIT BELOW THIS LINE * * */
-     (function() {
-       var apiUmbrella = document.createElement('script'); apiUmbrella.type = 'text/javascript'; apiUmbrella.async = true;
-       apiUmbrella.src = 'https://api.data.gov/static/javascripts/signup_embed.js';
-       (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(apiUmbrella);
-     })();
-   </script>
-   <noscript>Please enable JavaScript to signup for an <a href="http://api.data.gov/">api.data.gov</a> API key.</noscript>
-   ```
+         /* * * DON'T EDIT BELOW THIS LINE * * */
+         (function() {
+           var apiUmbrella = document.createElement('script'); apiUmbrella.type = 'text/javascript'; apiUmbrella.async = true;
+           apiUmbrella.src = 'https://api.data.gov/static/javascripts/signup_embed.js';
+           (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(apiUmbrella);
+         })();
+       </script>
+       <noscript>Please enable JavaScript to signup for an <a href="http://api.data.gov/">api.data.gov</a> API key.</noscript>
+       ```
 3. Navigate to the webpage where you placed this snippet. You should see a signup form and be able to signup for an API key completely on your own site. Run into any issues? [File an issue](https://github.com/18F/api.data.gov/issues).
 
 ## Linking to your own contact/support address
