@@ -13,6 +13,7 @@
 - [API Key Creation API](#api-key-creation-api)
 - [Admin APIs](#admin-apis)
 - [How to post an alert box on api.data.gov and on the individual documentation pages to notify users of upcoming status changes.](#how-to-post-an-alert-box-on-apidatagov-and-on-the-individual-documentation-pages-to-notify-users-of-upcoming-status-changes)
+- [API key stripping from analytics logs](#api-key-stripping-from-analytics-logs)
 
 ## Configuring your first API backend
 
@@ -382,3 +383,9 @@ If you need to repeat this downtime message across several different documentati
 This downtime alert will look like this:
 
 ![Downtime alert example](images/downtime_example.png)
+
+## API key stripping from analytics logs
+
+When viewing the API analytics in the admin, note that the URLs shown will always omit the API key from the URL being displayed. Regardless of how the API key is passed in (GET query string or HTTP headers), the API key will not be visible in the analytics screens.
+
+This means that even if the API consumer passed the API key via a GET query string parameter, the URL in the analytics will not reflect that. For example if an API consumer made a request to `https://api.data.gov/api/example.json?foo=bar&api_key=DEMO_KEY`, that request would be logged in the analytics as though the URL was `https://api.data.gov/api/example.json?foo=bar`. This would also be the same URL logged if the user had originally passed the API key in via an HTTP header instead of the GET query string.
