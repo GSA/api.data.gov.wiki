@@ -403,4 +403,32 @@ Examples of Swagger docs for APIs using api.data.gov:
 * [GSA SFTools](https://sftool.gov/developer/documentation)
 * [GovInfo](https://api.govinfo.gov/docs/)
 * [NPS](https://www.nps.gov/subjects/developer/api-documentation.htm)
+* [NREL](https://developer.nrel.gov/docs/cleap/buildings_and_industry/)
 * [Regulations.gov](https://regulationsgov.github.io/developers/console/)
+
+To integrate API key requirements into your Swagger specifications, you can utilize [Swagger Authentication](https://swagger.io/docs/specification/2-0/authentication/) configuration:
+
+```yml
+securityDefinitions:
+  ApiKeyQueryAuth:
+    type: apiKey
+    in: query
+    name: api_key
+  ApiKeyHeaderAuth:
+    type: apiKey
+    in: header
+    name: X-Api-Key
+security:
+  - ApiKeyQueryAuth: []
+  - ApiKeyHeaderAuth: []
+```
+
+Using the `query` authentication mechanism should work in the Swagger UI without additional configuration. If you'd like to use the HTTP header authentication mechanism in the Swagger UI, additional steps are required:
+
+1. Disable API key requirements for the CORS `OPTIONS` pre-flight request on your API backend:
+    1. Under "Sub-URL Request Settings" add a rule.
+    2. Pick "OPTIONS" for the HTTP method and enter `.*` for the regex.
+    3. For "API Key Checks" choose "Disabled".
+2. Ensure your API backend responds to the `OPTIONS` pre-flight request and contains `X-Api-Key` in the `Access-Control-Allow-Headers` HTTP header on the response.
+    - Your API backend must respond to `OPTIONS` requests.
+    - If your API backend responds to the `OPTIONS` request, but doesn't include the `X-Api-Key` value in the `Access-Control-Allow-Headers` HTTP header, then you could use the "Default Response Headers" or "Override Response Headers" feature in the API backend to force this value.
