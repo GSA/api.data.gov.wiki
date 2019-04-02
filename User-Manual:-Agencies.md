@@ -389,3 +389,17 @@ This downtime alert will look like this:
 When viewing the API analytics in the admin, note that the URLs shown will always omit the API key from the URL being displayed. Regardless of how the API key is passed in (GET query string or HTTP headers), the API key will not be visible in the analytics screens.
 
 This means that even if the API consumer passed the API key via a GET query string parameter, the URL in the analytics will not reflect that. For example if an API consumer made a request to `https://api.data.gov/api/example.json?foo=bar&api_key=DEMO_KEY`, that request would be logged in the analytics as though the URL was `https://api.data.gov/api/example.json?foo=bar`. This would also be the same URL logged if the user had originally passed the API key in via an HTTP header instead of the GET query string.
+
+
+## Using api.data.gov with Swagger 
+
+Examples of Swagger docs for APIs using api.data.gov:
+* [FBI Crime Data API](https://crime-data-explorer.fr.cloud.gov/api)
+* [FCC ECFS API](https://www.fcc.gov/ecfs/help/public_api)
+* [FEC](https://api.open.fec.gov/developers/)
+* [GSA Digital Signature API](https://gsa.github.io/DSSAPIDocumentation/api-docs/console/)
+* [GSA Digital Registry](https://usdigitalregistry.digitalgov.gov/#swagger-api-docs)
+* [GSA SFTools](https://sftool.gov/developer/documentation)
+* [GovInfo](https://api.govinfo.gov/docs/)
+* [NPS](https://www.nps.gov/subjects/developer/api-documentation.htm)
+* [Regulations.gov](https://regulationsgov.github.io/developers/console/)
