@@ -392,7 +392,7 @@ When viewing the API analytics in the admin, note that the URLs shown will alway
 This means that even if the API consumer passed the API key via a GET query string parameter, the URL in the analytics will not reflect that. For example if an API consumer made a request to `https://api.data.gov/api/example.json?foo=bar&api_key=DEMO_KEY`, that request would be logged in the analytics as though the URL was `https://api.data.gov/api/example.json?foo=bar`. This would also be the same URL logged if the user had originally passed the API key in via an HTTP header instead of the GET query string.
 
 
-## Using api.data.gov with Swagger 
+## Using api.data.gov with Swagger / OpenAPI
 
 Examples of Swagger docs for APIs using api.data.gov:
 * [FBI Crime Data API](https://crime-data-explorer.fr.cloud.gov/api)
@@ -406,22 +406,40 @@ Examples of Swagger docs for APIs using api.data.gov:
 * [NREL](https://developer.nrel.gov/docs/cleap/buildings_and_industry/)
 * [Regulations.gov](https://regulationsgov.github.io/developers/console/)
 
-To integrate API key requirements into your Swagger specifications, you can utilize [Swagger Authentication](https://swagger.io/docs/specification/2-0/authentication/) configuration:
+To integrate API key requirements into your OpenAPI/Swagger specifications, you can utilize the authentication configuration:
 
-```yml
-securityDefinitions:
-  ApiKeyQueryAuth:
-    type: apiKey
-    in: query
-    name: api_key
-  ApiKeyHeaderAuth:
-    type: apiKey
-    in: header
-    name: X-Api-Key
-security:
-  - ApiKeyQueryAuth: []
-  - ApiKeyHeaderAuth: []
-```
+- For [OpenAPI 3](https://swagger.io/docs/specification/authentication/api-keys/):
+    ```yml
+    openapi: 3.0.0
+    components:
+      securitySchemes:
+        ApiKeyQueryAuth:
+          type: apiKey
+          in: query
+          name: api_key
+        ApiKeyHeaderAuth:
+          type: apiKey
+          in: header
+          name: X-Api-Key
+    security:
+      - ApiKeyQueryAuth: []
+      - ApiKeyHeaderAuth: []
+    ```
+- For [OpenAPI 2](https://swagger.io/docs/specification/2-0/authentication/api-keys/):
+    ```yml
+    securityDefinitions:
+      ApiKeyQueryAuth:
+        type: apiKey
+        in: query
+        name: api_key
+      ApiKeyHeaderAuth:
+        type: apiKey
+        in: header
+        name: X-Api-Key
+    security:
+      - ApiKeyQueryAuth: []
+      - ApiKeyHeaderAuth: []
+    ```
 
 Using the `query` authentication mechanism should work in the Swagger UI without additional configuration. If you'd like to use the HTTP header authentication mechanism in the Swagger UI, additional steps are required:
 
