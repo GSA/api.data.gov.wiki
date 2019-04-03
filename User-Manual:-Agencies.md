@@ -429,6 +429,8 @@ Using the `query` authentication mechanism should work in the Swagger UI without
     1. Under "Sub-URL Request Settings" add a rule.
     2. Pick "OPTIONS" for the HTTP method and enter `.*` for the regex.
     3. For "API Key Checks" choose "Disabled".
-2. Ensure your API backend responds to the `OPTIONS` pre-flight request and contains `X-Api-Key` in the `Access-Control-Allow-Headers` HTTP header on the response.
-    - Your API backend must respond to `OPTIONS` requests.
-    - If your API backend responds to the `OPTIONS` request, but doesn't include the `X-Api-Key` value in the `Access-Control-Allow-Headers` HTTP header, then you could use the "Default Response Headers" or "Override Response Headers" feature in the API backend to force this value.
+2. Your API backend must respond to the `OPTIONS` pre-flight request:
+    - The following HTTP headers need to be returned on the pre-flight response:
+        - [`Access-Control-Allow-Origin`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Origin): This header must be set to an appropriate value to allow calling from the domain where your Swagger documentation lives (either a specific URL, or wildcard, depending on your overall CORS requirements)
+        - [`Access-Control-Allow-Headers`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Headers): This header must contain the `X-Api-Key` value.
+    - If your API backend responds to the `OPTIONS` request, but doesn't include the appropriate HTTP response headers for `Access-Control-Allow-Origin` or `Access-Control-Allow-Headers`, then you could use the "Default Response Headers" or "Override Response Headers" feature in the API backend configuration to force these values.
