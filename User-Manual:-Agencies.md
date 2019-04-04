@@ -443,12 +443,12 @@ To integrate API key requirements into your OpenAPI/Swagger specifications, you 
 
 Using the `query` authentication mechanism should work in the Swagger UI without additional configuration. If you'd like to use the HTTP header authentication mechanism in the Swagger UI, additional steps are required:
 
-1. Disable API key requirements for the CORS `OPTIONS` pre-flight request on your API backend:
+1. Disable API key requirements for the CORS `OPTIONS` pre-flight request on your api.data.gov API Backend configuration:
     1. Under "Sub-URL Request Settings" add a rule.
     2. Pick "OPTIONS" for the HTTP method and enter `.*` for the regex.
     3. For "API Key Checks" choose "Disabled".
-2. Your API backend must respond to the `OPTIONS` pre-flight request:
+2. Your underlying API must respond to the `OPTIONS` pre-flight request:
     - The following HTTP headers need to be returned on the pre-flight response:
         - [`Access-Control-Allow-Origin`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Origin): This header must be set to an appropriate value to allow calling from the domain where your Swagger documentation lives (either a specific URL, or wildcard, depending on your overall CORS requirements)
         - [`Access-Control-Allow-Headers`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Headers): This header must contain the `X-Api-Key` value.
-    - If your API backend responds to the `OPTIONS` request, but doesn't include the appropriate HTTP response headers for `Access-Control-Allow-Origin` or `Access-Control-Allow-Headers`, then you could use the "Default Response Headers" or "Override Response Headers" feature in the API backend configuration to force these values.
+    - If your underlying API responds to the `OPTIONS` request, but doesn't include the appropriate HTTP response headers for `Access-Control-Allow-Origin` or `Access-Control-Allow-Headers`, then you could use api.data.gov's API Backend configuration to force these values. Under the "Global Request Settings" or "Sub-URL Request Settings" you could use either the "Default Response Headers" or "Override Response Headers" options to set or override these response headers.
