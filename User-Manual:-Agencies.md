@@ -230,7 +230,7 @@ You can embed the API key signup form for api.data.gov on your own developer hub
         [![API key configuration for embedded form usage](images/embed_special_key_example.png)](images/embed_special_key_example.png)
     - Save the user.
 2. <a name="signup-embed-snippet"></a>Embed the following snippet of code on your own website. A couple of notes:
-    - Be sure to replace the three variables at the top, `registrationSource`, `apiKey`, and `exampleApiUrl`.
+    - Be sure to replace the variables at the top: `registrationSource`, `apiKey`, `contactUrl`, `siteName`, `emailFromName`, and `exampleApiUrl`.
     - If you're embedding this snippet on a GitHub Pages website (that uses Jekyll), you must wrap the entire snippet between Jekyll raw tags: `{% raw %} ... snippet goes here ... {% endraw %}`.
        ```html
        <div id="apidatagov_signup">Loading signup form...</div>
@@ -245,6 +245,22 @@ You can embed the API key signup form for api.data.gov on your own developer hub
            // API key signup embed form.
            apiKey: 'YOUR_KEY_HERE',
 
+           // Provide a URL or e-mail address to be used for customer support.
+           //
+           // The format for e-mail addresses can be given as either
+           // 'example@example.com' or 'mailto:example@example.com'.
+           contactUrl: 'https://agency.gov/contact',
+
+           // Provide the name of your developer site. This will appear in the
+           // subject of the welcome e-mail as "Your {{siteName}} API key".
+           siteName: 'Agency Developer Network',
+
+           // Provide a sender name for who the welcome email appears from. The
+           // actual address will be "noreply@api.data.gov", but this will
+           // change the name of the displayed sender in this fashion:
+           // "{{emailFromName}} <noreply@api.data.gov>".
+           emailFromName: 'Agency Developer Network',
+
            // Provide an example URL you want to show to users after they signup.
            // This can be any API endpoint on your server, and you can use the
            // special {{api_key}} variable to automatically substitute in the API
@@ -256,10 +272,6 @@ You can embed the API key signup form for api.data.gov on your own developer hub
            // API URL are shown. HTML is allowed. Defaults to ""
            // signupConfirmationMessage: '',
 
-           // OPTIONAL: Provide a URL to your own contact page to link to for user
-           // support. Defaults to "https://api.data.gov/contact/"
-           // contactUrl: 'https://agency.gov/example',
-
            // OPTIONAL: Set to true to verify the user's e-mail address by only
            // sending them their API key via e-mail, and not displaying it on the
            // signup confirmation web page. Defaults to false.
@@ -268,17 +280,6 @@ You can embed the API key signup form for api.data.gov on your own developer hub
            // OPTIONAL: Set to false to disable sending a welcome e-mail to the
            // user after signing up. Defaults to true.
            // sendWelcomeEmail: false,
-
-           // OPTIONAL: Provide the name of your developer site. This will appear
-           // in the subject of the welcome e-mail as "Your {{siteName}} API key".
-           // Defaults to "api.data.gov".
-           // siteName: 'Agency Developer Network',
-
-           // OPTIONAL: Provide a custom sender name for who the welcome email
-           // appears from. The actual address will be "noreply@api.data.gov", but
-           // this will change the name of the displayed sender in this fashion:
-           // "{{emailFromName}} <noreply@api.data.gov>". Defaults to "".
-           // emailFromName: 'Agency Developer Network',
 
            // OPTIONAL: Provide an extra input field to ask for the user's website.
            // Defaults to false.
