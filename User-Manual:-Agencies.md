@@ -1,3 +1,10 @@
+
+
+
+
+# Important!!  This page [has been moved here](https://api.data.gov/docs/agency-manual).  The below content is out of date and will be removed soon.  Please see [this page](https://api.data.gov/docs/agency-manual) for the agency manual.  
+
+
 - [Configuring your first API backend](#configuring-your-first-api-backend)
 - [Using your own domain name](#using-your-own-domain-name)
 - [Securing your API backend](#securing-your-api-backend)
